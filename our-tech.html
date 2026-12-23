@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Tech | Aerisense</title>
+<meta name="description" content="Explore Aerisense's hardware, machine processing, workflow and initial validation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="site"><div class="wrap bar"><a class="brand" href="index.html" aria-label="Aerisense Home"><img src="images/aerisense-logo.png" alt="Aerisense"></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="index.html">Home</a><a href="our-tech.html" aria-current="page">Our Tech</a><a href="about-us.html">About Us</a><a href="contact.html">Contact</a></nav></div></header>
+<main>
+
+<section class="wrap pagehead"><h1>Our Tech</h1><p class="lead">Explore Aerisense's hardware, machine processing, workflow and initial validation.</p></section>
+
+<!-- 1. 3D MODEL (Clear Preview-style white background & neutral lighting) -->
+<section class="wrap" id="model-3d">
+  <h2>3D Model</h2>
+  <p class="lead">Explore the lightweight, open-front Aerisense neckband from every angle.</p>
+  <div style="width:100%;height:500px;border:1px solid var(--ink);border-radius:2px;overflow:hidden;background:#FFFFFF;margin-top:1.5rem;">
+    <model-viewer
+      src="models/aerisense-final.glb"
+      alt="Aerisense 3D Neckband Model"
+      camera-controls
+      auto-rotate
+      auto-rotate-delay="0"
+      touch-action="pan-y"
+      exposure="0.65"
+      shadow-intensity="0.4"
+      shadow-softness="1"
+      tone-mapping="neutral"
+      camera-orbit="-30deg 55deg auto"
+      style="width:100%;height:100%;background:#FFFFFF;">
+    </model-viewer>
+  </div>
+</section>
+
+<!-- 2. COMPONENTS OF AERISENSE NECKBAND (5-layer interactive selector) -->
+<section class="wrap" id="components">
+  <h2>Components of Aerisense Neckband</h2>
+  <p class="lead">Select a component to explore all five layers of the neckband. Each component is chosen for comfort, skin contact, cleanability and stability at mealtimes.</p>
+  <div class="layers-grid" id="layers-ui">
+    <div>
+      <div class="layer-list" role="group" aria-label="Neckband components">
+        <button type="button" class="layer-btn" data-layer="layer1" aria-pressed="true">Layer 1: Outer casing and pods</button>
+        <button type="button" class="layer-btn" data-layer="layer2" aria-pressed="false">Layer 2: Foam cushion</button>
+        <button type="button" class="layer-btn" data-layer="layer3" aria-pressed="false">Layer 3: Gel film contact layer</button>
+        <button type="button" class="layer-btn" data-layer="layer4" aria-pressed="false">Layer 4: Internal sensor layout</button>
+        <button type="button" class="layer-btn" data-layer="layer5" aria-pressed="false">Layer 5: Microcontroller &amp; Grove shield</button>
+      </div>
+
+      <div class="layer-detail" data-layer-panel="layer1">
+        <h3>Layer 1: Outer casing and pods</h3>
+        <p><b>Comfort.</b> A silicone-overmolded 3D-printed casing that follows the neck and does not dig in when the head turns or the resident leans forward to eat.</p>
+        <p><b>Cleanability.</b> A smooth outer surface that can be wiped down after meals and keeps food and liquid away from the electronics.</p>
+        <p><b>Stability.</b> It holds the pods and wiring in one fixed shape, so sensor positions stay the same from meal to meal.</p>
+      </div>
+
+      <div class="layer-detail" data-layer-panel="layer2" hidden>
+        <h3>Layer 2: Foam cushion</h3>
+        <p><b>Comfort.</b> Closed-cell medical-grade silicone foam cushions spread pressure evenly around the neck to protect delicate skin.</p>
+        <p><b>Hygiene.</b> Closed cells do not absorb moisture or liquids, making the band easy to sanitize between residents or mealtimes.</p>
+        <p><b>Stability.</b> Gentle grip keeps the neckband securely positioned without tight clasps around the throat.</p>
+      </div>
+
+      <div class="layer-detail" data-layer-panel="layer3" hidden>
+        <h3>Layer 3: Gel film contact layer</h3>
+        <p><b>Skin contact.</b> A thin, replaceable Tegaderm film dressing / silicone-gel liner sits between the vibration sensor flap and the skin.</p>
+        <p><b>Cleanability.</b> Easily swapped after meals for hygienic care-home workflows and gentle contact for sensitive elderly skin.</p>
+      </div>
+
+      <div class="layer-detail" data-layer-panel="layer4" hidden>
+        <h3>Layer 4: Internal sensor layout</h3>
+        <p><b>Multi-modal sensing.</b> Inside the 1.5 mm casing wall, wires run down the band connecting the piezo vibration sensor, directional sound sensor, 6-axis IMU, and 3.7 V LiPo pouch cell.</p>
+        <p><b>Ergonomics.</b> Positioned beside the larynx while leaving the front of the neck open to avoid restricting natural swallowing or head movement.</p>
+      </div>
+
+      <div class="layer-detail" data-layer-panel="layer5" hidden>
+        <h3>Layer 5: Microcontroller &amp; Grove shield</h3>
+        <p><b>Edge processing.</b> Powered by a Seeed Studio XIAO ESP32-S3 microcontroller paired with a Grove shield and 6-axis IMU.</p>
+        <p><b>Baseline &amp; filtering.</b> Runs 5-swallow calibration, posture gating, and artifact filtering directly on the device before syncing mealtime trends.</p>
+      </div>
+    </div>
+
+    <div class="layer-visual">
+      <div class="frame">
+        <img src="images/sketch-outer-casing.png" alt="Layer 1: Outer casing and pods sketch" data-layer-img="layer1">
+        <img src="images/sketch-cushions.png" alt="Layer 2: Foam cushion sketch" data-layer-img="layer2" hidden>
+        <img src="images/sketch-film-dressing.png" alt="Layer 3: Gel film contact layer sketch" data-layer-img="layer3" hidden>
+        <img src="images/sketch-internal-overview.png" alt="Layer 4: Internal sensor layout overview sketch" data-layer-img="layer4" hidden>
+        <img src="images/sketch-microcontroller.png" alt="Layer 5: Microcontroller and Grove shield sketch" data-layer-img="layer5" hidden>
+      </div>
+      <div class="layer-tabs" role="group" aria-label="Switch component diagram">
+        <button type="button" data-layer="layer1" aria-pressed="true">Silicone casing</button>
+        <button type="button" data-layer="layer2" aria-pressed="false">Cushions</button>
+        <button type="button" data-layer="layer3" aria-pressed="false">Gel film</button>
+        <button type="button" data-layer="layer4" aria-pressed="false">Internal view</button>
+        <button type="button" data-layer="layer5" aria-pressed="false">Microcontroller</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. INTERNAL TRACKING & PROCESSING OF AERISENSE (3 boxes) -->
+<section class="band"><div class="wrap" id="processing">
+  <h2>Internal Tracking &amp; Processing of Aerisense</h2>
+  <p class="lead">Three core swallowing indicators tracked from multi-modal throat sensing.</p>
+  <div class="proc-grid">
+    <article>
+      <h3>Timing and Rhythm</h3>
+      <p>Cross-referencing our sound and vibration sensors, Aerisense tracks swallowing intervals to help flag erratic pauses that could be indicative of swallowing fatigue, as well as swallow-inhale aspiration risks.</p>
+    </article>
+    <article>
+      <h3>Ease &amp; Coordination of Swallowing</h3>
+      <p>Our vibration sensor detects repetitive laryngeal movements, prolonged chewing time, and multiple swallows per bolus, catching potential muscle weakness and fatigue.</p>
+    </article>
+    <article>
+      <h3>Bolus Clearance Effectiveness</h3>
+      <p>As food and liquid residue on the vocal folds affect voice resonance, our sound sensor detects changes in voice to determine whether ingested residue has been effectively cleared, pointing to muscle weakness and swallowing decline.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- 4. SYSTEM ARCHITECTURE & CAREGIVER WORKFLOW (4 boxes) -->
+<section class="wrap" id="architecture">
+  <h2>System Architecture &amp; Caregiver Workflow</h2>
+  <ol class="flow">
+    <li>
+      <b>Personalised swallowing calibration</b>
+      <p style="font-size:.92rem;margin:.5rem 0 0;">Uses a 5-swallow calibration method to learn each resident's swallowing baseline across IDDSI food textures. The personalised baseline builds as the user continues tracking meals.</p>
+    </li>
+    <li>
+      <b>Signal Cleaning</b>
+      <p style="font-size:.92rem;margin:.5rem 0 0;">External noise, speech, and motion removal. Checks signal quality to ensure recordings are accurate.</p>
+    </li>
+    <li>
+      <b>Swallow Analysis</b>
+      <p style="font-size:.92rem;margin:.5rem 0 0;">Checks swallowing patterns from the 3 main processing factors: timing, ease of swallow, and bolus clearance effectiveness.</p>
+    </li>
+    <li>
+      <b>Caregiver Alert</b>
+      <p style="font-size:.92rem;margin:.5rem 0 0;">Risk status, trend reports for SLPs, and instant alerts to caregivers for dangerous or irregular trackings.</p>
+    </li>
+  </ol>
+</section>
+
+<!-- 5. VALIDATION (Full-width text + Styled bar chart) -->
+<section class="band"><div class="wrap" id="validation">
+  <h2>Validation</h2>
+  <p class="py-text-full">We wanted to examine how Aerisense would affect real patients without infringing on clinical ethics. Therefore, we used Python to generate a normalized elderly patient profile, with data baselines grounded in clinical research.</p>
+
+  <div class="py-bars" role="img" aria-label="25-meal Python Monte Carlo stress test bar chart results">
+    <div class="py-row">
+      <div class="py-label">
+        <strong>Red Herrings Blocked (Noisy/Overlap)</strong>
+        <span>Avg: 92.3% (Min: 79%, Max: 100%)</span>
+      </div>
+      <div class="py-track-wrap">
+        <div class="py-pipe"></div>
+        <div class="py-track"><div class="py-fill" style="width:92.3%"></div></div>
+        <div class="py-pipe"></div>
+      </div>
+    </div>
+
+    <div class="py-row">
+      <div class="py-label">
+        <strong>True Swallows Caught (All Viscosities)</strong>
+        <span>Avg: 89.3% (Min: 76%, Max: 100%)</span>
+      </div>
+      <div class="py-track-wrap">
+        <div class="py-pipe"></div>
+        <div class="py-track"><div class="py-fill" style="width:89.3%"></div></div>
+        <div class="py-pipe"></div>
+      </div>
+    </div>
+
+    <div class="py-row">
+      <div class="py-label">
+        <strong>Posture Slumps Flagged (&gt;2.5s)</strong>
+        <span>Avg: 100.0% (Min: 100%, Max: 100%)</span>
+      </div>
+      <div class="py-track-wrap">
+        <div class="py-pipe"></div>
+        <div class="py-track"><div class="py-fill" style="width:100%"></div></div>
+        <div class="py-pipe"></div>
+      </div>
+    </div>
+
+    <div class="py-row">
+      <div class="py-label">
+        <strong>Fatigue &amp; Choking Hazards Flagged</strong>
+        <span>Avg: 74.3% (Min: 0%, Max: 100%)</span>
+      </div>
+      <div class="py-track-wrap">
+        <div class="py-pipe"></div>
+        <div class="py-track"><div class="py-fill" style="width:74.3%"></div></div>
+        <div class="py-pipe"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note"><b>25-meal Monte Carlo benchmark:</b> 100 Hz sampling, 130 s per meal (13,000-row telemetry export). Results reflect synthetic rule-based firmware testing prior to trained TinyML classification.</p>
+</div></section>
+
+
+</main>
+<footer class="site"><div class="wrap foot"><div><b>Aerisense: Swallow Safe, Sure and Sound</b></div><nav><a href="index.html">Home</a><a href="our-tech.html">Our Tech</a><a href="about-us.html">About Us</a><a href="contact.html">Contact</a></nav><p class="fine">Aerisense is a research project and is not a medical device and does not diagnose.</p></div></footer>
+<script src="script.js"></script>
+</body>
+</html>
